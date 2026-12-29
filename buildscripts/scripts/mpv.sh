@@ -14,6 +14,11 @@ else
 	exit 255
 fi
 
+# libass uses thread-local storage, which needs __emutls_get_address below API 29.
+# List compiler-rt ahead of libc++_shared.so so it is linked in statically, otherwise
+# loading libmpv.so depends on the app's libc++_shared.so exporting that symbol.
+export LDFLAGS="$LDFLAGS $($CC -print-libgcc-file-name)"
+
 unset CC CXX # meson wants these unset
 
 meson setup $build --cross-file "$prefix_dir"/crossfile.txt \

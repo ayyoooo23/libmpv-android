@@ -12,12 +12,12 @@ if [ "$os" == "linux" ]; then
 		hash yum &>/dev/null && {
 			sudo yum install autoconf pkgconfig libtool ninja-build \
 			python3-pip python3-setuptools unzip wget gperf;
-			python3 -m pip install meson jsonschema jinja2; }
+			python3 -m pip install meson==1.12.1 jsonschema jinja2; }
 		apt-get -v &>/dev/null && {
 		    sudo apt-get update;
 			sudo apt-get install -y autoconf pkg-config libtool ninja-build nasm \
 			python3-pip python3-setuptools unzip python3-jinja2; }
-			python -m pip install meson
+			python -m pip install meson==1.12.1
 	fi
 
 	if ! javac -version &>/dev/null; then

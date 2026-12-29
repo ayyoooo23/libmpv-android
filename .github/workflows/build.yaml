@@ -35,7 +35,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y autoconf pkgconf libtool ninja-build python3-pip python3-jinja2 gperf nasm
-          sudo pip3 install --break-system-packages meson
+          sudo pip3 install --break-system-packages meson==1.12.1
 
       - name: Download dependencies
         working-directory: ./buildscripts

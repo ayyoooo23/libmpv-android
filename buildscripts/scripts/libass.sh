@@ -17,10 +17,13 @@ fi
 mkdir -p _build$ndk_suffix
 cd _build$ndk_suffix
 
+# mpvNova-libass: enable multi-threaded rendering. Cloning the font provider for the
+# render threads is safe because our static fontconfig uses atomic refcounts.
 ../configure \
 	--host=$ndk_triple --with-pic \
 	--enable-static --disable-shared \
-	--enable-libunibreak --enable-fontconfig
+	--enable-libunibreak --enable-fontconfig \
+	CPPFLAGS="-DASS_EVENT_THREADS -DASS_FONTCONFIG_ATOMIC_REFS=1"
 
 make -j$cores
 make DESTDIR="$prefix_dir" install

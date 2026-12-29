@@ -13,7 +13,7 @@ The AAR bundles the following native libraries, which are built by the [buildscr
 | mpv | 0.42.0 | GPL-2.0-or-later |
 | FFmpeg | 9.0.2 | GPL-3.0-or-later |
 | libplacebo | 7.387.0 | LGPL-2.1-or-later |
-| libass | 0.17.5 | ISC |
+| libass ([mpvNova fork](https://github.com/ayyoooo23/mpvNova-libass)) | 0.17.5 (`9832f26`) | ISC |
 | lua | 5.2.4 | MIT |
 | curl | 8.23.0 | curl license (MIT-like) |
 | mbedtls | 3.6.7 | Apache-2.0 |

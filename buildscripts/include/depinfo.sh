@@ -10,7 +10,7 @@ v_cmake=4.1.2
 
 v_lua=5.2.4
 v_libunibreak=8_0
-v_libass=0.17.5
+v_libass=9832f26262b36319b971be0cb6c5fff50f619ee9 # mpvNova-libass commit (based on 0.17.5)
 v_harfbuzz=15.1.0
 v_fribidi=1.0.18
 v_freetype=2-15-0

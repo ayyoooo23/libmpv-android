@@ -37,8 +37,11 @@ fi
 # fontconfig
 [ ! -d fontconfig ] && git clone --depth 1 --branch $v_fontconfig https://gitlab.freedesktop.org/fontconfig/fontconfig.git fontconfig
 
-# libass
-[ ! -d libass ] && git clone --depth 1 --branch $v_libass https://github.com/libass/libass.git libass
+# libass (mpvNova fork, pinned by commit since it has no release tags)
+if [ ! -d libass ]; then
+	git clone https://github.com/ayyoooo23/mpvNova-libass.git libass
+	git -C libass checkout --detach $v_libass
+fi
 
 # lua
 if [ ! -d lua ]; then
