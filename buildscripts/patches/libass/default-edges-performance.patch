@@ -1,0 +1,13 @@
+diff --git a/libass/ass_render.c b/libass/ass_render.c
+index 45843df..c59ef34 100644
+--- a/libass/ass_render.c
++++ b/libass/ass_render.c
+@@ -171,7 +171,7 @@ ASS_Renderer *ass_renderer_init(ASS_Library *library)
+     priv->library = library;
+     priv->ftlibrary = ft;
+     const char *edges = getenv("LIBASS_EXPERIMENTAL_EDGES");
+-    priv->experimental_edges = edges ? (!strcmp(edges, "2") ? 2 : (!strcmp(edges, "1") ? 1 : 0)) : 0;
++    priv->experimental_edges = edges ? (!strcmp(edges, "2") ? 2 : (!strcmp(edges, "1") ? 1 : 0)) : 1; // default to Performance
+     if (priv->experimental_edges)
+         ass_msg(library, MSGL_INFO, "Experimental ASS edge processing enabled (level %d)",
+                 priv->experimental_edges);
